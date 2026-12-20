@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+  <title>The Inn</title>
+  <link rel="manifest" href="/the-inn-play/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/the-inn-play/icons/icon-180.png" />
+  <meta name="theme-color" content="#070403" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="The Inn" />
+  <script type="module" crossorigin src="/the-inn-play/assets/index-zsvkFn2h.js"></script>
+  <link rel="stylesheet" crossorigin href="/the-inn-play/assets/index-JKDey-8l.css">
+</head>
+<body>
+  <img id="peek" class="hidden" alt="">
+  <div id="sound"><button id="soundBtn" title="Sound on or off">🔊</button><input id="soundVol" type="range" min="0" max="1" step="0.05" title="Volume"></div>
+  <div id="backdrop"></div>
+  <div id="table"></div>
+  <div id="fx"></div>
+  <div id="grain"></div>
+  <div id="fps"></div>
+  <div id="loading" class="screen"><h1>The Inn</h1><p class="tag">Lighting the candles…</p><div class="loadTrack"><div id="loadingBar"></div></div></div>
+
+  <div id="menu" class="screen">
+    <h1>The Inn</h1>
+    <p class="tag">Pull up a chair. Deal the cards.</p>
+    <button id="play" class="big">Play</button>
+    <button id="decksBtn" class="big">Decks</button>
+    <button id="installBtn" class="big hidden">Install App</button>
+  </div>
+
+  <div id="installHelp" class="screen hidden">
+    <div class="panel">
+      <h2>Install The Inn</h2>
+      <p>In Safari, tap the Share button (the square with an arrow), then <b>Add to Home Screen</b>.</p>
+      <p class="small">Open it from its icon on your Home Screen to play full screen.</p>
+      <button id="installOk" class="big">OK</button>
+    </div>
+  </div>
+
+  <div id="decks" class="screen hidden">
+    <div class="deckPage">
+      <nav id="deckTabs"><button data-tab="side">Decks</button><button data-tab="cards">Cards</button><button data-tab="deck">Deck</button></nav>
+      <aside class="deckSide">
+        <button id="decksBack" class="link">← Back to menu</button>
+        <button id="createDeck" class="big">Create Deck</button>
+        <h3>Your Decks</h3>
+        <div id="myDecks"></div>
+        <h3>Starter Decks</h3>
+        <div id="starterDecks"></div>
+      </aside>
+      <main class="cardCol">
+        <input id="cardSearch" type="search" placeholder="Search by name, text, trait or category" aria-label="Search cards" autocomplete="off" spellcheck="false">
+        <div id="filters"></div>
+        <div id="collection"></div>
+      </main>
+      <aside class="deckCol">
+        <input id="deckName" placeholder="Name your deck" aria-label="Deck name" maxlength="32" autocomplete="off">
+        <div class="deckState"><span id="deckCount"></span><span id="deckProblem"></span></div>
+        <div class="deckActs"><button id="deckCopy">Copy</button><button id="deckDelete">Delete</button></div>
+        <div id="deckList"></div>
+      </aside>
+      <div id="cardView" class="hidden">
+        <button id="cvPrev" class="cvArrow" title="Previous card (←)">◀</button>
+        <div class="cvCard"><img id="cvImg" alt=""></div>
+        <div class="cvSide">
+          <h3 id="cvName"></h3>
+          <p id="cvInfo"></p>
+          <div id="cvCount" class="cvCount">
+            <button id="cvMinus" title="Take one out (−)">−</button>
+            <span id="cvN"></span>
+            <button id="cvPlus" title="Add one (+)">+</button>
+          </div>
+          <p class="cvHint">← → to look through the cards · Esc to close</p>
+          <button id="cvClose" class="link">Close</button>
+        </div>
+        <button id="cvNext" class="cvArrow" title="Next card (→)">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="select" class="screen hidden">
+    <div id="selectBody">
+      <div id="heroSide">
+        <p id="selectStep" class="step">Choose your hero</p>
+        <div id="heroGrid"></div>
+      </div>
+      <div class="panel">
+        <div id="heroInfo">
+          <div id="heroTop">
+            <i id="heroBack"></i>
+            <div id="heroAvatar"><img id="heroPortrait" alt=""><div id="heroStats"></div></div>
+            <div id="heroWords">
+              <h2 id="heroName" class="plate"></h2>
+              <p id="heroTitle" class="tag"></p>
+              <div class="badges"><p id="heroReach"></p><p id="heroAlign"></p></div>
+            </div>
+          </div>
+          <p id="heroText"></p>
+          <label id="deckPickRow">Deck <select id="deckPick"></select></label>
+          <div id="deckInfo"></div>
+        </div>
+        <div class="row">
+          <button id="back" class="link">Back to menu</button>
+          <button id="choose" class="big">Choose</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="hand"></div>
+    <div id="enemyHand"></div>
+    <div id="myPoints" class="points"></div>
+    <div id="enemyPoints" class="points small"></div>
+    <div id="myGold" class="gold"></div>
+    <div id="enemyGold" class="gold"></div>
+    <button id="endTurn" class="big">End Turn</button>
+    <button id="forfeit" title="Leave this game">Forfeit</button>
+    <div id="log"></div>
+    <div id="banner"></div>
+    <div id="floaters"></div>
+    <div id="cardZoom" class="hidden"></div>
+    <div id="preview"></div>
+    <div id="heroTip" class="hidden"></div>
+  </div>
+
+  <div id="swap" class="screen hidden">
+    <div class="panel">
+      <h2 id="swapTitle">Your Starting Hand</h2>
+      <p class="tag" id="swapHint"></p>
+      <div id="swapHand"></div>
+      <button id="swapGo" class="big">Keep These</button>
+    </div>
+  </div>
+
+  <div id="heroMenu" class="hidden"></div>
+
+  <div id="finder" class="screen hidden">
+    <div class="panel">
+      <h2>Finders Keepers</h2>
+      <p class="tag">Choose a card to take into your hand</p>
+      <h3>Graveyard</h3><div id="finderGrave" class="finderGrid"></div>
+      <h3>Deck</h3><div id="finderDeck" class="finderGrid"></div>
+      <button id="finderCancel" class="link">Cancel</button>
+    </div>
+  </div>
+
+  <div id="leave" class="screen hidden">
+    <div class="panel">
+      <h2>Leave the table?</h2>
+      <p>You'll forfeit this game.</p>
+      <div class="row"><button id="leaveYes" class="big">Forfeit</button><button id="leaveNo">Keep Playing</button></div>
+    </div>
+  </div>
+
+  <div id="gameOver" class="screen hidden">
+    <h1 id="resultText"></h1>
+    <div class="row">
+      <button id="again" class="big">Play Again</button>
+      <button id="toMenu">Main Menu</button>
+    </div>
+  </div>
+
+</body>
+</html>
